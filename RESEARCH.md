@@ -24,12 +24,12 @@ The animated sequence follows six steps in order. Each screen explains the requi
 
 1. **Customer:** enter an internal label, choose city and12/24-month term. Delivery starts January2027. The PDF stays anonymous.
 2. **Gas use & weather:** keep the locked6,100MMBtu benchmark or select User-entered annual total to provide another quantity. Adjust assumed HDD. New offers reprice; saved offers keep their agreed blocks and price.
-3. **Market prices:** supply Henry Hub plus matching regional basis for every delivery month. Record the source and valuation date. Tulsa2027has a bundled reference; othercities/2028need their own prices. Missing prices can proceed Pending; invalid values/dates must be corrected or cleared.
+3. **Market prices:** supply Henry Hub plus matching regional basis for every delivery month. Record the source and valuation date. Tulsa 2027 has bundled example prices; othercities/2028need their own prices. Missing prices can proceed Pending; invalid values/dates must be corrected or cleared.
 4. **Supplier costs:** enter margin, fuel and the existing cost allowances. Add customer and supplier payment days after a month-end invoice to calculate operating cash needs. Unknown values stay Pending; zero is deliberate. Saved-offer tests retain original costs and payment terms.
 5. **Credit:** enter financial amounts or ratios. Optional exposure details add an approved unsecured limit and a separate estimate for unbilled/close-out exposure. A strong score does not create an unlimited credit line.
 6. **Review & PDF:** inspect the offer, simple financial plan, monthly hedge check and credit exposure. Download a short customer proposal or the more detailed internal financial review. Both remain anonymous.
 
-The default Tulsa+20%HDDcase produces6,588MMBtu, a$3.0171/MMBtu partial subtotal and$19,876.64 fixed-block subtotal. The customer PDF is2pages for12months and3for24; the internal PDF is4and5pages respectively. Missing costs, payment terms and financials remain Pending. New-offer blocks are proposed quantities, not a signed commitment.
+The default Tulsa+20%HDDcase produces6,588MMBtu, a$3.3727/MMBtu partial subtotal and$22,219.23 fixed-block subtotal. The customer PDF is2pages for12months and3for24; the internal PDF is4and5pages respectively. Missing costs, payment terms and financials remain Pending. New-offer blocks are proposed quantities, not a signed commitment.
 
 ## Simple financial plan
 
@@ -49,7 +49,7 @@ For each month, quantity equals steady gas plus reference heating gas multiplied
 
 The $0.20/MMBtu default margin is a target contribution before unmodeled costs, not net profit. Fuel, supplier fees, financing, residual risk and credit allowance start unknown. Enter zero only deliberately. Fuel on receipts uses `q/(1-f)`; fuel on customer deliveries uses `q*(1+f)`. Both price-component hedge legs use the same gross quantity when fuel is supplied. They must not be added as if they were separate gas volumes.
 
-Only Tulsa calendar 2027 has a bundled market reference. It combines October 29, 2026 Henry Hub settlements with a regional pipeline basis proxy whose date was corroborated against three dated seasonal averages; the monthly basis file does not print its own valuation date. The selected route is an assumption, not a confirmed factory delivery point. The archive is indicative and may be stale. It is not an executable supplier quote.
+Only Tulsa calendar 2027 has bundled prices. They are rounded examples made up for this project, not market data, and they carry no valuation date. The delivery route is an assumption, not a confirmed factory delivery point. None of this is an executable supplier quote.
 
 Omaha, Columbus (Ohio) and 2028 need their own monthly Henry Hub and regional basis inputs. Missing prices produce Pending, never unverified extrapolations. Use the market tab to edit the curve or upload the downloaded CSV template. It requires exactly the delivery months in chronological order and columns `month,forward_usd_mmbtu,basis_usd_mmbtu`. Henry Hub must be positive; basis may be negative. Record source, valuation date and delivery location internally. Curve edits and notes persist by city and term for the current app session. They are not a saved customer database and disappear when the server session ends.
 

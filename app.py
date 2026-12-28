@@ -186,11 +186,11 @@ with st.container(key='stage_3'):
     stage_intro(3,'Match the market to the term.','Use one consistent market snapshot for the delivery period.',[
         'To calculate a full-term price: Henry Hub and matching regional basis for every delivery month, in USD/MMBtu.',
         'Record the valuation date and source. The regional index must match the actual supply route; a city alone does not confirm that route.',
-        'Tulsa 2027 has a dated reference. Other cities and 2028 need their own prices. Missing prices may stay pending.'])
+        'Tulsa 2027 has example prices. Other cities and 2028 need their own prices. Missing prices may stay pending.'])
     st.write('Henry Hub plus the matching regional basis, in USD/MMBtu. Every delivery month needs both prices.')
     if city=='Tulsa':
-        st.info('Bundled Tulsa 2027 reference: dated October 29, 2026. Indicative archive, not an executable quote. 2028 remains blank.')
-        st.caption('Regional pipeline basis is a delivery-route proxy. Its date was corroborated against three dated seasonal averages; the monthly file does not print a valuation date. The actual factory delivery route remains unconfirmed.')
+        st.info('Tulsa 2027 prices are made-up examples, not market data. Enter your own prices before using a result. 2028 remains blank.')
+        st.caption('Example prices carry no valuation date. The actual factory delivery route remains unconfirmed.')
     else:
         st.info(f'{city} weather is available. Enter a separately sourced regional market curve to calculate its price.')
     upload = st.file_uploader('Upload a market curve (CSV)', type='csv', key=f'upload_{city}_{term}', disabled=mode!='New offer')
@@ -572,7 +572,7 @@ with st.container(key='stage_6'):
         st.write('Demand starts from a selected public manufacturing energy-assessment benchmark: 6,100 MMBtu/year, split 60% steady and 40% weather-sensitive. This is an estimated whole-facility profile based on benchmarks; customer meter records have not been supplied, and it is not a representative regional average.')
         st.caption('Omaha and Columbus reuse the scenario’s annual benchmark, with their own seasonal weather profiles. Actual customer bills are needed for calibration; no fitted accuracy or R² is claimed.')
         st.markdown('[NOAA data service](https://www.ncei.noaa.gov/access/services/data/v1) · [EIA Henry Hub monthly spot history](https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm)')
-        st.caption('Weather/price history is bundled. The app makes no live data requests. An archived market curve will become stale and must be refreshed for a live offer.')
+        st.caption('Weather/price history is bundled. The app makes no live data requests. The bundled Tulsa curve is an example, so a live offer needs real prices.')
         with st.expander('Calculation trail'):
             st.write('Monthly gas = steady gas + reference heating gas × (1 + HDD adjustment). New offers use those quantities to weight monthly Henry Hub + basis prices.')
             st.write('Subtotal = weighted commodity + known fuel/cost allowances + target margin. Fixed-block value = subtotal × contracted blocks. Transport, taxes and other omitted items are outside this supplier subtotal.')

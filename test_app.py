@@ -92,7 +92,7 @@ class AppTests(unittest.TestCase):
     def test_default_snapshot_and_anonymous_download(self):
         app = self.start()
         s = app.session_state['proposal_snapshot']
-        self.assertAlmostEqual(s['price'], 3.0170975592)
+        self.assertAlmostEqual(s['price'], 3.3726824529)
         self.assertAlmostEqual(s['volume'], 6588)
         self.assertIsNone(s['credit']['score'])
         self.assertTrue(s['credit']['collateral_required'])
@@ -112,12 +112,12 @@ class AppTests(unittest.TestCase):
         app = self.start()
         app.radio(key='mode').set_value('Test existing offer').run()
         s = app.session_state['proposal_snapshot']
-        self.assertAlmostEqual(s['price'], 2.9925253033)
+        self.assertAlmostEqual(s['price'], 3.3562475410)
         self.assertAlmostEqual(s['volume'], 6100)
         self.assertAlmostEqual(s['expected_usage'], 6588)
         app.slider(key='weather_pct').set_value(40).run()
         s = app.session_state['proposal_snapshot']
-        self.assertAlmostEqual(s['price'], 2.9925253033)
+        self.assertAlmostEqual(s['price'], 3.3562475410)
         self.assertAlmostEqual(s['volume'], 6100)
         self.assertAlmostEqual(s['expected_usage'], 7076)
 
@@ -125,7 +125,7 @@ class AppTests(unittest.TestCase):
         app = self.start()
         app.button(key='freeze_offer').click().run()
         app.radio(key='mode').set_value('Test existing offer').run()
-        self.assertAlmostEqual(app.session_state['proposal_snapshot']['price'], 3.0170975592)
+        self.assertAlmostEqual(app.session_state['proposal_snapshot']['price'], 3.3726824529)
         app.radio(key='credit_format').set_value('Enter ratios').run()
         for key, value in [('current_ratio',1.5), ('debt_ebitda',2.), ('interest_coverage',4.)]:
             app.number_input(key=key).set_value(value)
@@ -161,7 +161,7 @@ class AppTests(unittest.TestCase):
         app.text_input(key='source_Tulsa_12').set_value('Internal source')
         app.text_input(key='date_Tulsa_12').set_value('2026-10-30').run()
         expected = app.session_state['proposal_snapshot']['price']
-        self.assertAlmostEqual(expected,3.2979157134)
+        self.assertAlmostEqual(expected,3.7096642380)
         app.selectbox(key='city').set_value('Omaha').run()
         app.selectbox(key='city').set_value('Tulsa').run()
         self.assertAlmostEqual(app.session_state['proposal_snapshot']['price'], expected)
@@ -179,8 +179,8 @@ class AppTests(unittest.TestCase):
         app.run()
         s=app.session_state['proposal_snapshot']
         self.assertIsNotNone(s['price'])
-        self.assertAlmostEqual(s['months'][1]['hh_reference'],3.061)
-        self.assertAlmostEqual(s['months'][0]['basis_reference'],.25)
+        self.assertAlmostEqual(s['months'][1]['hh_reference'],3.6)
+        self.assertAlmostEqual(s['months'][0]['basis_reference'],-.10)
 
     def test_stress_data_view_uses_saved_curve(self):
         app = self.start()
@@ -188,11 +188,11 @@ class AppTests(unittest.TestCase):
         app.session_state['curve_Tulsa_12_bundled'] = {
             'edited_rows':{0:{'basis_usd_mmbtu':2.}}, 'added_rows':[], 'deleted_rows':[]}
         app.run()
-        self.assertAlmostEqual(app.session_state['proposal_snapshot']['price'],3.2979157134)
+        self.assertAlmostEqual(app.session_state['proposal_snapshot']['price'],3.7096642380)
         app.radio(key='mode').set_value('Test existing offer').run()
-        self.assertAlmostEqual(app.session_state['proposal_snapshot']['price'],3.0170975592)
+        self.assertAlmostEqual(app.session_state['proposal_snapshot']['price'],3.3726824529)
         shown_curve = next(x.value for x in app.dataframe if 'basis_usd_mmbtu' in x.value.columns)
-        self.assertAlmostEqual(shown_curve.iloc[0]['basis_usd_mmbtu'],.25)
+        self.assertAlmostEqual(shown_curve.iloc[0]['basis_usd_mmbtu'],-.10)
 
     def test_financial_denominators_and_complete_cost_assumptions(self):
         app = self.start()

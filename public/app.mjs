@@ -138,7 +138,7 @@ function stageThree(d) {
  const curve=m.curve??[];const missing=curve.filter(r=>r.forward_usd_mmbtu==null||r.basis_usd_mmbtu==null).length;
  return intro(3,'Match the market to the term.','Use one consistent market snapshot for the delivery period.',[
   'To calculate a full-term price: Henry Hub and matching regional basis for every delivery month, in USD/MMBtu.','Record the valuation date and source. The regional index must match the actual supply route.','Other cities and 2028 need their own prices. Missing prices may stay pending.'])+
- (state.city==='Tulsa'?notice('Bundled Tulsa 2027 reference: dated October 29, 2026. Indicative archive, not an executable quote. 2028 remains blank.')+caption('Regional basis is a delivery-route proxy. Its date was corroborated against dated seasonal averages; the monthly file does not print a valuation date. The factory delivery route remains unconfirmed.'):notice(`${state.city} weather is available. Enter a separately sourced regional market curve to calculate its price.`))+
+ (state.city==='Tulsa'?notice('Tulsa 2027 prices are made-up examples, not market data. Enter your own prices before using a result. 2028 remains blank.')+caption('Example prices carry no valuation date. The factory delivery route remains unconfirmed.'):notice(`${state.city} weather is available. Enter a separately sourced regional market curve to calculate its price.`))+
  `<div class="file-row"><div class="field"><label for="curve-upload">Upload a market curve (CSV)</label><input type="file" id="curve-upload" accept=".csv,text/csv"${locked()?' disabled':''}><small>Columns: month, forward_usd_mmbtu, basis_usd_mmbtu. Maximum 2 MB.</small></div><button class="button" id="curve-template">Download curve template</button></div>`+
  caption(explain('curve'))+`<div class="table-wrap"><table class="curve-table"><thead><tr><th>Delivery month</th><th>Henry Hub ($/MMBtu)</th><th>Regional basis ($/MMBtu)</th></tr></thead><tbody>${curve.map((r,i)=>`<tr><td>${esc(r.month)}</td><td><input type="number" step="any" id="forward_${i}" aria-label="Henry Hub ${esc(r.month)}" data-curve="${i}" data-column="forward_usd_mmbtu" value="${esc(r.forward_usd_mmbtu)}"${locked()?' disabled':''}></td><td><input type="number" step="any" id="basis_${i}" aria-label="Regional basis ${esc(r.month)}" data-curve="${i}" data-column="basis_usd_mmbtu" value="${esc(r.basis_usd_mmbtu)}"${locked()?' disabled':''}></td></tr>`).join('')}</tbody></table></div>`+
  input('market_source','Market source / reference (internal only)',m.source,{type:'text',disabled:locked(),help:explain('market_source')})+
@@ -312,7 +312,7 @@ function sourcesPanel(d) {
  '<p>Demand starts from a selected public manufacturing energy-assessment benchmark: 6,100 MMBtu/year, split 60% steady and 40% weather-sensitive. Customer meter records have not been supplied. This is not a representative regional average.</p>'+
  caption('Omaha and Columbus use the same estimated annual benchmark with their own seasonal weather. Actual monthly bills are needed for calibration; no fitted accuracy or R² is claimed.')+
  '<p><a href="https://www.ncei.noaa.gov/access/services/data/v1" target="_blank" rel="noopener">NOAA data service</a> · <a href="https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm" target="_blank" rel="noopener">EIA Henry Hub history</a></p>'+
- caption('Historical references are bundled. There are no live pricing requests. Refresh the archive and confirm source/data-use rights before a commercial quote.')+
+ caption('Weather and price history is bundled, and the Tulsa curve is an example. There are no live pricing requests. Enter real prices you have the right to use before a commercial quote.')+
  details('calculation-trail','Calculation trail','<p>Monthly gas = steady gas + reference heating gas × (1 + HDD adjustment).</p><p>Subtotal = weighted monthly commodity + known fuel/cost allowances + target margin. Fixed-block value = subtotal × customer blocks.</p>'+caption('Fuel on receipts: gross = q/(1−f). Fuel on customer deliveries: gross = q×(1+f). Transport, taxes and omitted costs stay outside this supplier subtotal.'));
 }
 function stageSix(d) {
@@ -505,7 +505,7 @@ function syncRegion(d) {
  const missing=(d.market?.curve??[]).filter(m=>m.forward_usd_mmbtu==null||m.basis_usd_mmbtu==null).length;
  document.getElementById('region-status').textContent=locked()?'Existing offer: region and terms are locked. Switch to New offer to change them.'
   :!d.market||d.market_error?'Check the market inputs to review pricing.'
-  :missing?missing+' delivery months need local prices.':'Archived monthly prices available. Supplier costs still need review.';
+  :missing?missing+' delivery months need local prices.':'Example monthly prices loaded. Supplier costs still need review.';
  document.getElementById('workspace-context').textContent=state.city+', '+PLACES[state.city].state+' · '+state.term+' months · Your inputs stay with you.';
 
  const lo=d.offer,lf=(v,dp)=>v==null||!Number.isFinite(Number(v))?'Pending':Number(v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
@@ -537,7 +537,7 @@ function render({focusHeading=false}={}) {
   `<div class="b-main"><h2>West Gas Planner</h2><div class="chips">${chips.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>`+
   `<div class="b-act"><button class="btn dark" id="banner-customer"${pdfOff}>Customer proposal</button><button class="btn dark" id="banner-internal"${pdfOff}>Internal review</button></div></header>`+
   `<p id="export-status" class="caption" role="status"></p>${templateBanner()}<div id="view" class="view" data-section="${state.view}">${view}</div>`+
-  `<p class="page-footer">Estimated operating profile · All calculations and PDFs run on your device. Entries are kept only for this page session; refreshing resets them. No trades. Price data is an archived reference.</p></main></div>`;
+  `<p class="page-footer">Estimated operating profile · All calculations and PDFs run on your device. Entries are kept only for this page session; refreshing resets them. No trades. Bundled Tulsa prices are made-up examples.</p></main></div>`;
  for(const id of opened){const e=document.getElementById(id);if(e)e.open=true;}
  bind();
  if(focusHeading){if(location.hash!=='#'+state.view)history.replaceState(null,'','#'+state.view);document.getElementById('stage-title')?.focus({preventScroll:true});scrollWorkspace();}

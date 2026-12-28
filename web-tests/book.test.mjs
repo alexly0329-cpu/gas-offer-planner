@@ -26,7 +26,7 @@ test('three examples use the Tulsa 2027 curve with different volumes and margins
 test('book row matches the offer the guided steps would show',()=>{
   const inputs=pendingInputs(),entry=makeEntry(data,inputs,{id:'x'});
   const offer=buildOffer(loadCase(data,'Tulsa',12),null,{annual_gas:6100,weather_pct:20,margin:.2,costs:inputs.costs});
-  assert.equal(entry.row.price,offer.fixed_price);assert.equal(entry.row.price.toFixed(4),'3.0171');
+  assert.equal(entry.row.price,offer.fixed_price);assert.equal(entry.row.price.toFixed(4),'3.3727');
   assert.equal(entry.row.price_partial,true);assert.equal(entry.row.margin_total,offer.contribution);assert.equal(entry.row.margin_per,.2);
   assert.equal(entry.row.annual_mmbtu,offer.volume);
   assert.deepEqual(makeEntry(data,inputs,{id:'y'}).row,entry.row,'reopening and re-saving gives the same figures');

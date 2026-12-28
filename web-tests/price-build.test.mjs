@@ -77,8 +77,8 @@ test('a 24-month offer sums the same way',()=>{
 test('internal PDF carries the price build table; the customer PDF contains none of it',()=>{
   const s=snapshot(tulsa());
   const internal=text(createProposalPdf(s,{internal:true})),customer=text(createProposalPdf(s));
-  for(const needed of ['Henry Hub, volume-weighted','Regional basis, volume-weighted','Partial subtotal','-$0.2690','$3.0171'])assert(internal.includes(needed),needed);
-  for(const forbidden of ['volume-weighted','Henry Hub','Regional basis','Target margin','-$0.2690','Price build','Residual risk','Credit allowance'])assert(!customer.includes(forbidden),forbidden);
+  for(const needed of ['Henry Hub, volume-weighted','Regional basis, volume-weighted','Partial subtotal','-$0.1945','$3.3727'])assert(internal.includes(needed),needed);
+  for(const forbidden of ['volume-weighted','Henry Hub','Regional basis','Target margin','-$0.1945','Price build','Residual risk','Credit allowance'])assert(!customer.includes(forbidden),forbidden);
   assert(!internal.includes(s.customer));
 });
 

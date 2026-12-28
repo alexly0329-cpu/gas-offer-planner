@@ -15,9 +15,9 @@ def snapshot(term=12, city='Tulsa'):
                      'hh_hedge_mmbtu': 549.0, 'basis_hedge_mmbtu': 549.0})
     return {'customer': 'UniqueSecretManufacturing-983271', 'city': city, 'term': term,
             'delivery_start': '2027-01', 'delivery_end': rows[-1]['month'],
-            'market_as_of': '2026-10-29', 'price': 3.0170975592, 'price_label': 'Partial subtotal',
+            'market_as_of': '2026-10-29', 'price': 3.3726824529, 'price_label': 'Partial subtotal',
             'volume': 549.0*term, 'expected_usage': 549.0*term,
-            'block_value': 3.0170975592*549.0*term, 'margin': .20, 'commodity': 2.8170975592,
+            'block_value': 3.3726824529*549.0*term, 'margin': .20, 'commodity': 3.1726824529,
             'fuel_adder': None, 'additional_components': {},
             'missing_inputs': ['fuel_pct', 'supplier_fee', 'financing', 'residual_risk', 'credit_allowance'],
             'mode': 'New offer', 'weather_pct': 20., 'weather_reference_hdd': 3500.,
@@ -62,7 +62,7 @@ class ProposalTests(unittest.TestCase):
 
     def test_price_hedge_risk_and_credit_contract(self):
         _, reader, text = read_report(snapshot())
-        for expected in ['3.0171', 'Partial subtotal', '6,588',
+        for expected in ['3.3727', 'Partial subtotal', '6,588',
                          'Fixed monthly blocks', 'Same gas volume', 'Henry Hub', 'Regional basis',
                          '100,000', '9', 'Base-commodity', '0.0000', '6 / 6',
                          '1.70', '2.00', '4.00', 'Ratio screen passes', 'gross contribution',
@@ -198,11 +198,11 @@ class ProposalTests(unittest.TestCase):
     def test_example_precision_and_market_confirmation_followups(self):
         s = snapshot()
         s['months'][0].update(block_mmbtu=1057.16, modeled_use_mmbtu=1058.39,
-                              hh_reference=3.392, basis_reference=.25)
+                              hh_reference=3.70, basis_reference=-.10)
         _, reader, _ = read_report(s)
         appendix = ' '.join(reader.pages[3].extract_text().split())
         for expected in ['Block: 1,057.16 MMBtu', '1,058.39 MMBtu', '1.23 MMBtu',
-                         '$3,850.18', '$4.48',
+                         '$3,805.78', '$4.43',
                          'Figures are rounded for display; calculations use full precision.']:
             self.assertIn(expected, appendix)
         for price, valuation_date in [(None, None), (s['price'], '2026-10-29')]:
@@ -262,7 +262,7 @@ class ProposalTests(unittest.TestCase):
         for expected in ['Internal financial review', 'Financial plan', 'Budget by quarter', '$20,000.00',
                          '$18,500.00', '$1,500.00', '$3,500.00', '$6,500.00', '$4,500.00',
                          '$1,000.00', '$6,829.85', '60% steady', '14 assessment records',
-                         'route proxy', 'billed receivables', 'not net income', 'Commercial checks']:
+                         'prices are examples, not market data', 'billed receivables', 'not net income', 'Commercial checks']:
             self.assertIn(expected, ' '.join(text.split()))
         self.assertNotIn('SecretValue199', text)
         self.assertEqual(len(reader.pages), 4)

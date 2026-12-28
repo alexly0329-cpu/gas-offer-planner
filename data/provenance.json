@@ -1,5 +1,5 @@
 {
-  "market_as_of": "2026-10-29",
+  "market_as_of": null,
   "delivery_reference": "2027-01 through2027-12",
   "cities": {
     "Tulsa": {
@@ -19,7 +19,7 @@
       "source_sha256": "e16d407159201a476a6757579b33f819deac2dbb6834261c3ae482cb53a71f0a",
       "weather_source": "https://www.ncei.noaa.gov/access/services/data/v1",
       "exclusions": "March2022flagged;entire2022excludedfromannualbootstrap",
-      "market_available": "2027referencecurve"
+      "market_available": "2027 example curve"
     },
     "Omaha": {
       "station": "USW00014942",
@@ -63,11 +63,10 @@
     }
   },
   "hh_spot_source": "https://www.eia.gov/dnav/ng/hist/rngwhhdm.htm",
-  "market_reference": "Archived October 29, 2026 settlements plus regional pipeline basis proxy; indicative, not executable. Actual customer delivery route unconfirmed.",
+  "market_reference": "Example Tulsa 2027 prices, rounded and made up for this project. Not market data and not based on any published curve.",
   "demand_reference": "Selected public manufacturing energy-assessment sample: 14 positive-gas records, median 6104 MMBtu/year rounded to6100; not a representative industry or Tulsa average.",
   "assumed_weather_sensitive_fraction": 0.4,
   "credit_policy": "Illustrative analyst-selected conservative thresholds, not rating-agency calibration",
   "fuel": "Percentage and calculation base unverified; no default numeric rate",
-  "risk": "Base-commodity matched monthly hedge-consistency test only; no calibrated daily/monthly residual or default premium",
-  "basis_valuation_date_caveat": "Monthly basis file has no printed valuation date. Three seasonal averages reconcile to the October 29 dated seasonal row; date is corroborated, not directly printed."
+  "risk": "Base-commodity matched monthly hedge-consistency test only; no calibrated daily/monthly residual or default premium"
 }

@@ -30,7 +30,7 @@ The page opens on a template offer (Example A, a small fabricator) with every va
 
 The estimated annual baseline is 6,100 MMBtu with an assumed 40% weather-sensitive share. The default +20% heating-degree-day scenario therefore gives 6,588 MMBtu (6,100 × [1 + 0.40 × 0.20]). This is a commercial operating-profile example, not a regional household average or utility bill forecast.
 
-Tulsa has an archived monthly price reference. Missing Omaha/Columbus prices and missing supplier costs remain pending, not zero. Partial subtotals are not firm quotes. State outlines indicate geography, not utility service territories. See [DATA_SOURCES.md](DATA_SOURCES.md) for provenance and data-use restrictions, and [RESEARCH.md](RESEARCH.md) for the original research and calculation documentation.
+Tulsa has example monthly prices, made up for this project. Missing Omaha/Columbus prices and missing supplier costs remain pending, not zero. Partial subtotals are not firm quotes. State outlines indicate geography, not utility service territories. See [DATA_SOURCES.md](DATA_SOURCES.md) for data sources, and [RESEARCH.md](RESEARCH.md) for the original research and calculation documentation.
 
 Calculations, entered customer labels and PDF creation stay on your device. The site requests satellite imagery from Esri and fonts from Google Fonts; it does not send planner inputs to those services. If imagery fails, the local state outlines and planner remain usable. Fonts have local fallbacks.
 

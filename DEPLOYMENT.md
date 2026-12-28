@@ -27,7 +27,7 @@ The browser computes results for weighted counts of the same 100,000 seeded pair
 
 ## Data and scope
 
-Confirm data-use permissions and refresh the market curve before a commercial quote. Regional basis remains a delivery-route proxy with a corroborated date; actual route matching needs confirmation. Customer demand remains estimated until monthly bills and matched weather validate it. See DATA_SOURCES.md.
+The bundled Tulsa prices are made-up examples. Enter real prices you have the right to use before a commercial quote, and confirm the delivery route. Customer demand remains estimated until monthly bills and matched weather validate it. See DATA_SOURCES.md.
 
 This is a planning demonstration, not a firm quote, data vault or trading system. Simplified operating funding excludes daily hedge collateral and unsupported default-loss pricing. A private source repository does not make a public website private.
 

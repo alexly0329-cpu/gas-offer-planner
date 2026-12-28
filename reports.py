@@ -337,7 +337,7 @@ def _report(snapshot: dict, customer: bool) -> bytes:
           'a strong ratio score does not create an unlimited credit line.', 'Small', 6)
         p('Observed: NOAA weather and historical Henry Hub spot records. Estimated demand uses 60% steady / 40% weather-sensitive gas. '
           'The 6,100 MMBtu benchmark rounds a median of 14 assessment records, not a representative regional average. '
-          'The bundled Tulsa basis is a route proxy with a corroborated date, not a date printed in its monthly file. Confirm entered curves separately.', 'Small', 6)
+          'Bundled Tulsa prices are examples, not market data. Confirm entered curves separately.', 'Small', 6)
         checks = [('Cost inputs', 'cost_complete'), ('Market date', 'market_dated'), ('Delivery/index', 'delivery_confirmed'),
                   ('Quote validity', 'quote_valid'), ('Payment timing', 'payment_terms'), ('Credit review', 'credit_reviewed')]
         p('Commercial checks: ' + '; '.join(label + ': ' + ('recorded' if readiness.get(key) is True else _PENDING)

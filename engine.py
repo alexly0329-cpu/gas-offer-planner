@@ -73,7 +73,7 @@ def load_case(city: str, term_months: int = 12) -> dict:
     return {'city': city, 'term': int(term_months), 'months': months, 'weather': joint.sort_values(['year','calendar_month']).reset_index(drop=True),
             'reference_hdd': np.tile(ref, term_months // 12), 'reference_blocks': np.tile(blocks, term_months // 12),
             'base_monthly': 305., 'beta': beta, 'market_curve': curve,
-            'source_years': sorted(joint.year.unique().astype(int).tolist()), 'market_as_of': '2026-10-29' if city == 'Tulsa' else None}
+            'source_years': sorted(joint.year.unique().astype(int).tolist()), 'market_as_of': None}
 
 
 def build_offer(case: dict, curve=None, *, annual_gas=6100., weather_pct=20., margin=.20, costs=None) -> dict:
